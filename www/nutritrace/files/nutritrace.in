@@ -1,0 +1,44 @@
+#!/bin/sh
+
+# PROVIDE: nutritrace
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=nutritrace
+rcvar=nutritrace_enable
+load_rc_config "$name"
+
+: ${nutritrace_enable:=NO}
+: ${nutritrace_data_dir:=/var/db/nutritrace}
+: ${nutritrace_env_file:=%%PREFIX%%/etc/nutritrace.env}
+: ${nutritrace_port:=3001}
+
+pidfile="/var/run/${name}.pid"
+procname=/usr/sbin/daemon
+start_precmd=nutritrace_prestart
+start_cmd=nutritrace_start
+
+nutritrace_prestart()
+{
+	local secret
+
+	install -d -o www -g www -m 0700 "${nutritrace_data_dir}" || return 1
+	if [ ! -e "${nutritrace_env_file}" ]; then
+		secret=$(%%PREFIX%%/bin/node -p 'require("node:crypto").randomBytes(48).toString("hex")') || return 1
+		(umask 027; set -C; printf 'JWT_SECRET=%s\n' "$secret" > "${nutritrace_env_file}") || return 1
+		chgrp www "${nutritrace_env_file}" || return 1
+	fi
+}
+
+nutritrace_start()
+{
+	cd "${nutritrace_data_dir}" || return 1
+	exec /usr/sbin/daemon -f -P "${pidfile}" -u www -S -T nutritrace \
+		/usr/bin/env NODE_ENV=production PORT="${nutritrace_port}" \
+		%%PREFIX%%/bin/node --env-file="${nutritrace_env_file}" \
+		%%PREFIX%%/libexec/nutritrace/server/index.js
+}
+
+run_rc_command "$1"
