@@ -8,6 +8,9 @@ administrator. Use HTTPS or a localhost tunnel for browser access.
 Back up /var/db/nutritrace and %%PREFIX%%/etc/nutritrace.env. The service
 creates the environment file on first start with a random JWT_SECRET. Keep
 that secret when restoring data: it also protects stored integration tokens.
+Uploads and backups default to the data directory. To use another uploads
+path, set nutritrace_uploads_dir in rc.conf and ensure www can write there.
+Service output is logged to /var/log/nutritrace.log.
 
 The optional local Open Food Facts mirror is not supported on FreeBSD;
 leave OFF_LOCAL_DB unset to use the remote lookup.
