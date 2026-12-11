@@ -1,6 +1,5 @@
 PORTNAME=	gdrive-photo-gallery
-PORTVERSION=	1.0.0
-PORTREVISION=	1
+DISTVERSION=	2026.12.11.1
 CATEGORIES=	www
 
 MAINTAINER=	jan@sydanviita.fi
@@ -8,12 +7,13 @@ COMMENT=	Google Drive photo gallery web app
 
 LICENSE=	MIT
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	jantuomi
-GH_PROJECT=	gdrive-photo-gallery
-GH_TAGNAME=	d080e8a1e224
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	jantuomi
+#GH_PROJECT=	${PORTNAME}
+#GH_TAGNAME=	${DISTVERSION}
+MASTER_SITES=	http://forge.internal/${PORTNAME}.git/snapshot/
+DISTNAME=	${PORTNAME}-${DISTVERSION}
 
-NO_CHECKSUM=	yes
 NO_ARCH=	yes
 NO_BUILD=	yes
 

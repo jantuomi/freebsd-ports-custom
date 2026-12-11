@@ -1,6 +1,5 @@
 PORTNAME=	aggro
-PORTVERSION=	1.0.0
-PORTREVISION=	3
+DISTVERSION=	2026.12.11.1
 CATEGORIES=	www
 
 MAINTAINER=	jan@sydanviita.fi
@@ -8,12 +7,13 @@ COMMENT=	Configurable web content aggregator with alerting
 
 LICENSE=	MIT
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	jantuomi
-GH_PROJECT=	aggro
-GH_TAGNAME=	3dced329dc69a56d2b2a5dc731955769b2b98c04
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	jantuomi
+#GH_PROJECT=	${PORTNAME}
+#GH_TAGNAME=	${DISTVERSION}
+MASTER_SITES=	http://forge.internal/${PORTNAME}.git/snapshot/
+DISTNAME=	${PORTNAME}-${DISTVERSION}
 
-NO_CHECKSUM=	yes
 NO_ARCH=	yes
 NO_BUILD=	yes
 

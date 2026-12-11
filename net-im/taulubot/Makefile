@@ -1,6 +1,5 @@
 PORTNAME=	taulubot
-PORTVERSION=	1.0.0
-PORTREVISION=	1
+DISTVERSION=	2026.12.11.1
 CATEGORIES=	net-im
 
 MAINTAINER=	jan@sydanviita.fi
@@ -8,11 +7,13 @@ COMMENT=	Telegram bot for funny pictures of paintings haha
 
 LICENSE=	ISCL
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	jantuomi
-GH_TAGNAME=	v1.0.0
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	jantuomi
+#GH_PROJECT=	${PORTNAME}
+#GH_TAGNAME=	${DISTVERSION}
+MASTER_SITES=	http://forge.internal/${PORTNAME}.git/snapshot/
+DISTNAME=	${PORTNAME}-${DISTVERSION}
 
-NO_CHECKSUM=	yes
 NO_ARCH=	yes
 NO_BUILD=	yes
 

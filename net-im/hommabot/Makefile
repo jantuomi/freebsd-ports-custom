@@ -1,6 +1,5 @@
 PORTNAME=	hommabot
-DISTVERSION=	2.2.3
-#PORTREVISION=	1
+DISTVERSION=	2026.12.11.1
 CATEGORIES=	net-im
 
 MAINTAINER=	jan@sydanviita.fi
@@ -9,10 +8,12 @@ WWW=		https://github.com/jantuomi/hommabot2
 
 LICENSE=	ISC
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	jantuomi
-GH_PROJECT=	hommabot2
-GH_TAGNAME=	${DISTVERSION}
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	jantuomi
+#GH_PROJECT=	hommabot2
+#GH_TAGNAME=	${DISTVERSION}
+MASTER_SITES=	http://forge.internal/hommabot2.git/snapshot/
+DISTNAME=	hommabot2-${DISTVERSION}
 
 USES=		compiler:c++20-lang gmake python:build \
 		nodejs:24,build,run \

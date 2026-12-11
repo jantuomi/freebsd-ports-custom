@@ -1,6 +1,5 @@
 PORTNAME=	diddle
-PORTVERSION=	1.0.0
-PORTREVISION=	2
+DISTVERSION=	2026.12.11.1
 CATEGORIES=	www
 
 MAINTAINER=	jan@sydanviita.fi
@@ -8,12 +7,13 @@ COMMENT=	Minimalist self-hosted Doodle alternative
 
 LICENSE=	APACHE20
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	jantuomi
-GH_PROJECT=	diddle
-GH_TAGNAME=	0b0d1ed
+#USE_GITHUB=	yes
+#GH_ACCOUNT=	jantuomi
+#GH_PROJECT=	${PORTNAME}
+#GH_TAGNAME=	${DISTVERSION}
+MASTER_SITES=	http://forge.internal/${PORTNAME}.git/snapshot/
+DISTNAME=	${PORTNAME}-${DISTVERSION}
 
-NO_CHECKSUM=	yes
 NO_ARCH=	yes
 NO_BUILD=	yes
 

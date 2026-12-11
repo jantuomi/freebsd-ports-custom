@@ -1,5 +1,5 @@
-TIMESTAMP = 1791967455
-SHA256 (hommabot-2.2.3-node-modules.tar.gz) = e4755bc7ddb6e137a30a016297976f2b32b01610c1dea45fba7cd7a32adb4cf7
-SIZE (hommabot-2.2.3-node-modules.tar.gz) = 28981325
-SHA256 (jantuomi-hommabot2-2.2.3_GH0.tar.gz) = 1e104c5a3f6771e42f8c6fd985b9930fdecb72cde05ea50c464e22aad4ce64a4
-SIZE (jantuomi-hommabot2-2.2.3_GH0.tar.gz) = 47439
+TIMESTAMP = 1796977398
+SHA256 (hommabot-2026.12.11.0-node-modules.tar.gz) = e4755bc7ddb6e137a30a016297976f2b32b01610c1dea45fba7cd7a32adb4cf7
+SIZE (hommabot-2026.12.11.0-node-modules.tar.gz) = 28981325
+SHA256 (hommabot2-2026.12.11.0.tar.gz) = 00feb4272d246b6673554de2a00ff51800bf99158206ec6d8b3173a20425d6cb
+SIZE (hommabot2-2026.12.11.0.tar.gz) = 48095
