@@ -1,6 +1,6 @@
 PORTNAME=	expense-tracker
 PORTVERSION=	1.0.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www
 
 MAINTAINER=	jan@sydanviita.fi
@@ -11,7 +11,7 @@ LICENSE=	AGPLv3
 USE_GITHUB=	yes
 GH_ACCOUNT=	jantuomi
 GH_PROJECT=	expense-tracker
-GH_TAGNAME=	main
+GH_TAGNAME=	e7cccbfbc653e0ae6773961edde150ab4fd49981
 
 NO_CHECKSUM=	yes
 NO_ARCH=	yes
@@ -28,11 +28,13 @@ USE_RC_SUBR=	expense_tracker
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/expense-tracker
 	${INSTALL_SCRIPT} ${WRKSRC}/app.py ${STAGEDIR}${PREFIX}/expense-tracker/
-	${INSTALL_DATA} ${WRKSRC}/favicon.png ${STAGEDIR}${PREFIX}/expense-tracker/
+	${INSTALL_DATA} ${WRKSRC}/favicon.png ${WRKSRC}/manifest.webmanifest \
+		${STAGEDIR}${PREFIX}/expense-tracker/
 
 post-install:
 	@echo "expense-tracker/app.py" >> ${TMPPLIST}
 	@echo "expense-tracker/favicon.png" >> ${TMPPLIST}
+	@echo "expense-tracker/manifest.webmanifest" >> ${TMPPLIST}
 	@echo "@dir expense-tracker" >> ${TMPPLIST}
 
 .include <bsd.port.mk>
