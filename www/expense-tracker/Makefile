@@ -1,5 +1,5 @@
 PORTNAME=	expense-tracker
-DISTVERSION=	2026.12.11.1
+DISTVERSION=	2026.12.11.2
 CATEGORIES=	www
 
 MAINTAINER=	jan@sydanviita.fi
