@@ -14,6 +14,8 @@ LICENSE=	ISC
 #GH_TAGNAME=	${DISTVERSION}
 MASTER_SITES=	http://forge.internal/hommabot2.git/snapshot/
 DISTNAME=	hommabot2-${DISTVERSION}
+# Uses/npm.mk appends its own distfile, so list the source archive explicitly.
+DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 USES=		compiler:c++20-lang gmake python:build \
 		nodejs:24,build,run \
