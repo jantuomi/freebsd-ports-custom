@@ -12,6 +12,11 @@ Uploads and backups default to the data directory. To use another uploads
 path, set nutritrace_uploads_dir in rc.conf and ensure www can write there.
 Service output is logged to /var/log/nutritrace.log.
 
+To enable Smart Log for all users, set AI_SMART_LOG_ENABLED=true in
+%%PREFIX%%/etc/nutritrace.env and restart the service. AI must also be
+configured and enabled. Set the flag to false to disable Smart Log, or
+leave it unset to use each user's in-app preference.
+
 The optional local Open Food Facts mirror is not supported on FreeBSD;
 leave OFF_LOCAL_DB unset to use the remote lookup.
 EOM
